@@ -1,0 +1,6 @@
+[submodule "engine"]
+	path = engine
+	url = https://github.com/SentyTek/Syngine
+[submodule "editor"]
+	path = editor
+	url = https://github.com/SentyTek/SyngineStudio

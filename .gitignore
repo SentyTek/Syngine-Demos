@@ -1,0 +1,10 @@
+build/
+compile_commands.json
+.cache/
+.vscode/
+.xcode/
+.idea/
+*.xcodeproj
+*.xcworkspace
+.clangd
+.DS_Store
