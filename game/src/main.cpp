@@ -28,7 +28,7 @@ int AppMain(int argc, char* argv[]) {
     engine.Initialize(rConfig);
     engine.SetDebugMode(debugConfig);
     engine.SetSimulationState(true);
-    Window::SetTitle("Syngine Demo v26w17a");
+    Window::SetTitle("Syngine Demo v26w27a");
 
     LuaManager::AddFunction(
         "setDefaultObjectsDisabled",
@@ -114,6 +114,9 @@ int AppMain(int argc, char* argv[]) {
     Window::SetMouseCursorVisible(false);
 
 
+    // The extra accumulator here is because currently the engine cannot call
+    // onto game code per update, so we need to accumulate time and call the
+    // game update function at a fixed timestep here instead.
     Logger::Info("Starting event loop", false);
     if (!Game::player) Logger::Fatal("Player object failed to initialize!");
     CameraComponent* activeCamera =

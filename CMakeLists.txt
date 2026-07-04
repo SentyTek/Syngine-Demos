@@ -3,7 +3,7 @@
 # │ Created 2025-08-05                   │
 # ├──────────────────────────────────────┤
 # │ Copyright (c) SentyTek 2025-2026     │
-# │ Placeholder License                  │
+# │ Licensed under the MIT License       │
 # ╰──────────────────────────────────────╯
 # root/CMakeLists.txt
 
@@ -12,6 +12,10 @@ project(SyngineDemo)
 set(EXECUTABLE_NAME ${PROJECT_NAME})
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_CXX_STANDARD 20)
+set_property(GLOBAL PROPERTY USE_FOLDERS ON "Enable folder grouping in IDEs")
+
+# Enable top-level CTest integration so subdirectory tests are discoverable by IDE tooling.
+include(CTest)
 
 # Set the current year for copyright notices
 set(CURRENT_YEAR 2026)
@@ -49,3 +53,5 @@ add_subdirectory(game)
 
 # And finally the editor
 # add_subdirectory(editor)
+
+set_target_properties(${EXECUTABLE_NAME} PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/$<CONFIGURATION>/bin")

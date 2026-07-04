@@ -68,7 +68,7 @@ void Game::CreateBox() { // Press 1
     GameObject* cube = new GameObject("cube", "default");
 
     // Full extents (L, W, H)
-    std::vector<float> boxExtents = { 2.0f, 2.0f, 2.0f };
+    std::vector<float> boxExtents = { 1.0f, 1.0f, 1.0f };
     Syngine::RigidbodyParameters params     = {
             .shape           = PhysicsShapes::BOX,
             .mass            = 0.0f,
@@ -82,7 +82,7 @@ void Game::CreateBox() { // Press 1
     auto* tComp = cube->AddComponent<Syngine::TransformComponent>();
     if (tComp) {
         tComp->SetPosition(0.0f, 10.0f, 0.0f);
-        tComp->SetScale(2.0f, 2.0f, 2.0f);
+        tComp->SetScale(1.0f, 1.0f, 1.0f); // originally 2x, but turns out the cube was already 2x in the model, so set to 1.0 to avoid giant 4x cube
     }
 
     cube->AddComponent<Syngine::MeshComponent>(MESH_BUNDLE, modelPath, false);
@@ -98,7 +98,7 @@ Syngine::GameObject* Game::AddSphereButBetter(float off) { // Press 2
     auto* tComp = sphere->AddComponent<Syngine::TransformComponent>();
 
     std::vector<float> sphereExtents = { // Full extents for sphere shape (diameter)
-        1.9f
+        1.0f
     };
     Syngine::RigidbodyParameters sphereParams = {
         .shape       = PhysicsShapes::SPHERE,
@@ -111,8 +111,7 @@ Syngine::GameObject* Game::AddSphereButBetter(float off) { // Press 2
     };
 
     // Pos and scale are relative to parent
-    float scale = sphere->GetParent() ? 1.f : 2.f; // Should always be 2.0 scale. With parent it inherits the cube's 2.0 scale, otherwise gotta set it ourselves
-    if (tComp) tComp->SetPosition(0.0f, sphere->GetParent() ? off : 10.f, 0.0f), tComp->SetScale(scale, scale, scale);
+    if (tComp) tComp->SetPosition(0.0f, sphere->GetParent() ? off : 10.f, 0.0f);
     sphere->AddComponent<Syngine::MeshComponent>(MESH_BUNDLE, modelPath, false);
     sphere->AddComponent<Syngine::RigidbodyComponent>(sphereParams);
 
@@ -206,11 +205,14 @@ void Game::AddMug() {
     mug->AddComponent<MeshComponent>(MESH_BUNDLE, "mug.glb", false);
     auto* t = mug->AddComponent<TransformComponent>();
     t->SetPosition(0.f, 10.f, 0.f);
+    constexpr float SCALE = 0.5f; // The mug model is pretty big, so scale it down to avoid giant mug
+    t->SetScale(SCALE, SCALE, SCALE); // The mug model is pretty big, so scale it
+                                   // down to avoid giant mug
 
     std::vector<CompoundShapePart> parts;
     CompoundShapePart              body = {
                      .shape           = PhysicsShapes::CYLINDER,
-                     .shapeParameters = { 0.5f, 0.5f }, // radius, halfHeight
+                     .shapeParameters = { 1.0f * SCALE, 1.0f * SCALE }, // radius, halfHeight
                      .position        = { 0.f, 0.0f, 0.f },
                      .rotation        = { 0.f, 0.f, 0.f, 1.f } // identity
     };
@@ -218,8 +220,8 @@ void Game::AddMug() {
 
     CompoundShapePart handle = {
                      .shape           = PhysicsShapes::CYLINDER,
-                     .shapeParameters = { 0.35f, 0.05f}, // radius, halfHeight
-                     .position        = { -0.5f, 0.f, 0.f },
+                     .shapeParameters = { 0.7f * SCALE, 0.1f * SCALE}, // radius, halfHeight
+                     .position        = { 1.0f * SCALE, 0.f, 0.f },
                      .rotation        = { 0.7071067811865476f, 0.f, 0.f, 0.7071067811865476f } // 90 degrees on X axis (normalized)
     };
     parts.push_back(handle);
