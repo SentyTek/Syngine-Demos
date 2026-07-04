@@ -9,7 +9,11 @@ This process is very similar to the Syngine [Quick Start Guide](https://github.c
 On Windows, you need Visual Studio with the Windows SDK installed. On macOS, Xcode is required.
 On all platforms, CMake is required, and we heavily recommend Ninja as well. Clang is required on non-Windows platforms.
 
-After cloning the repository, run `git submodule update --init --recursive` in the project root to download the engine and all its vendored code. From then, you can create a `build` directory, `cd build`, and `cmake .. -G Ninja` to configure. You may also configure through your IDE's CMake integration. After configure, simply run `ninja` to build. This will take a few minutes. The output should be placed into either `build/bin`, `build/Debug/bin`, or `build/Release/bin` depending on your IDE and CMake settings. If all good, the `Syngine Demo` executable should be able to be immediately launched and load into the world.
+After cloning the repository, run `git submodule update --init --recursive` in the project root to download the engine and all its vendored code. From then, you can create a `build` directory, `cd build`, and `cmake .. -G Ninja` to configure. You may also configure through your IDE's CMake integration.
+
+Note: You may need to supply your paths to Clang/Clang++ to CMake as well with `-DCMAKE_C_COMPILER=/path/to/compiler` and `-DCMAKE_CXX_COMPILER=/path/to/compiler` (by default, clang is `/usr/bin/clang` and `/usr/bin/clang++`)
+
+After configure, simply run `ninja` to build. This will take a few minutes. The output should be placed into either `build/bin`, `build/Debug/bin`, or `build/Release/bin` depending on your IDE and CMake settings. If all good, the `Syngine Demo` executable should be able to be immediately launched and load into the world.
 
 # It failed to compile!
 We've seen a couple reasons for this:
